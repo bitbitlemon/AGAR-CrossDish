@@ -1,0 +1,64 @@
+# Complete AGAR-CrossDish Reproducibility Specification (Table 2 of Manuscript)
+software:
+  python: "3.12.3"
+  pytorch: "2.7.0"
+  ultralytics: "8.4.65"
+  sahi: "0.14.2"
+  opencv: "4.10.0"
+  numpy: "1.26.4"
+  scikit_learn: "1.6.1"
+  hardware: "NVIDIA GeForce RTX 4090 (24 GB)"
+
+splits:
+  source_total_plates: 7847
+  source_train: 6277
+  source_val: 785
+  source_test: 785
+  target_pool_unlabeled: 2212
+  target_test_heldout: 2212
+  split_seed: 42
+  manifest: "splits/inductive_split_seed42.txt"
+
+training:
+  yolov8:
+    weights: ["yolov8s.pt", "yolov8m.pt"]
+    imgsz: 640
+    epochs: 30
+    batch: 16
+    optimizer: "AdamW"
+    lr0: 0.001111
+    momentum: 0.9
+    weight_decay: 0.0005
+    warmup_epochs: 3
+    cos_lr: true
+    loss_weights: {box: 7.5, cls: 0.5, dfl: 1.5}
+    augment: {mosaic: 1.0, close_mosaic: 10, mixup: 0.15, fliplr: 0.5, flipud: 0.5}
+    checkpoint_selection: "source_val_only (785 plates)"
+  rtdetr_l:
+    weights: "rtdetr-l.pt"
+    imgsz: 640
+    epochs: 30
+    batch: 16
+    optimizer: "AdamW"
+    lr0: 0.001111
+    mosaic: 0.0
+    mixup: 0.0
+    pseudo_label_conf: 0.40
+
+nms_and_matching:
+  val_conf: 0.001
+  val_nms_iou: 0.60
+  max_det: 300
+  counting_match_iou: 0.50
+  single_view_pl_conf: 0.40
+  single_view_pl_nms_iou: 0.70
+  tta_views: 6
+  tta_scales: [512, 640, 768]
+  tta_per_view_conf: 0.25
+  tta_cluster_iou: 0.50
+  tta_min_views: 4
+  tta_min_mean_conf: 0.40
+
+seeds:
+  multi_seed_default: [42, 0, 1]
+  sd_convention: "population SD (ddof=0)"

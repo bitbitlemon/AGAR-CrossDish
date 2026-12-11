@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+workspace/
+workspace_rev/
+data/
+runs/
+*.pt
+*.pth
+*.onnx
+*.jpg
+*.png
+*.tar.gz
+.DS_Store

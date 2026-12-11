@@ -1,0 +1,14 @@
+# AGAR-CrossDish Ultralytics dataset configuration template
+# Set path to your prepared YOLO-format AGAR-CrossDish directory
+path: ./data/agar_yolo_full
+train: images/train
+val: images/val
+test: images/cross_target_test
+
+nc: 5
+names:
+  0: B. subtilis
+  1: C. albicans
+  2: E. coli
+  3: P. aeruginosa
+  4: S. aureus
