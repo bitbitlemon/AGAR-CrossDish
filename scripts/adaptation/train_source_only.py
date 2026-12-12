@@ -59,7 +59,7 @@ def main():
         # weight decay / lr / warmup default ultralytics
         cos_lr=True,
         warmup_epochs=3,
-        # save full eval on both in-test + cross-test (TODO: post-val cross-test in eval_cross.py)
+        # save in-domain evaluation; run cross-domain evaluation via eval_detection_cross.py
         save_period=10,
     )
 

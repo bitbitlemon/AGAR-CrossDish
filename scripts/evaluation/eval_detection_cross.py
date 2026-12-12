@@ -82,8 +82,7 @@ def main():
     out["cross"]["per_class_mAP50"] = {n: float(r_cr.box.maps[i])
                                         for i, n in enumerate(r_cr.names.values())}
 
-    # TODO: Counting MAE/MAPE — needs per-image GT count vs predicted count
-    # TODO: ECE — needs per-box confidence vs TP/FP; computed in custom hook
+    # Plate-level colony counting (MAE/MAPE/R2/FNR) is evaluated in scripts/evaluation/eval_counting_fnr.py
     out["in"]["counting_MAE"] = None
     out["in"]["counting_MAPE"] = None
     out["cross"]["counting_MAE"] = None
